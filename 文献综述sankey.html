@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金融监管研究桑基图</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            position: relative;
+        }
+        .header h1 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .header p {
+            color: #7f8c8d;
+            font-size: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        .container {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            min-height: 0;
+        }
+        #main {
+            flex: 1;
+            min-height: 60vh;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        .legend {
+            width: 300px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 70vh;
+            overflow-y: auto;
+            position: relative;
+            z-index: 1;
+        }
+        .legend h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        .legend-text {
+            font-size: 0.9rem;
+            color: #34495e;
+            line-height: 1.4;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            min-width: 120px;
+        }
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+            }
+            .legend {
+                width: 100%;
+                max-height: 300px;
+                order: 2;
+            }
+            #main {
+                order: 1;
+                min-height: 70vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .header {
+                padding: 15px;
+                margin-bottom: 10px;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .header p {
+                font-size: 0.9rem;
+            }
+            #main {
+                padding: 10px;
+                min-height: 60vh;
+            }
+            .legend {
+                padding: 15px;
+                max-height: 250px;
+            }
+            .btn {
+                padding: 8px 16px;
+                min-width: 100px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>金融监管研究桑基图</h1>
+        <p>展示 X、研究方法、异质性与 Y 变量之间的四层结构关系图</p>
+    </div>
+    
+    <div class="container">
+        <div id="main"></div>
+        <div class="legend">
+            <h3>图例说明</h3>
+            <div class="legend-item">
+                <div class="color-box" style="background-color: #e74c3c;"></div>
+                <div class="legend-text">X层 - 解释变量/政策变量</div>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background-color: #9b59b6;"></div>
+                <div class="legend-text">方法层 - 研究方法与实证策略</div>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background-color: #3498db;"></div>
+                <div class="legend-text">异质性层 - 异质性/分组变量</div>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background-color: #2ecc71;"></div>
+                <div class="legend-text">Y层 - 被解释变量/结果变量</div>
+            </div>
+            
+            <h3>关键异质性</h3>
+            <div id="mechanismLegend"></div>
+            
+            <h3>操作指南</h3>
+            <p class="legend-text">• 点击节点可查看详细信息</p>
+            <p class="legend-text">• 拖动节点可调整布局</p>
+            <p class="legend-text">• 鼠标悬停可查看连接关系</p>
+            <p class="legend-text">• 连接数最多的三个异质性颜色最深</p>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button class="btn" id="resetBtn">重置视图</button>
+        <button class="btn" id="highlightBtn">高亮关键异质性</button>
+        <button class="btn" id="exportBtn">导出图片</button>
+    </div>
+    
+    <div class="footer">
+        <p>数据来源：整理表格 | 可视化设计：ECharts</p>
+    </div>
+
+    <script>
+        // 初始化图表
+        var chartDom = document.getElementById('main');
+        var myChart = echarts.init(chartDom);
+        
+        // 定义数据 - 四层结构：X -> 方法 -> 异质性 -> Y（已删除无异质性的行）
+        var data = {
+          nodes: [
+            {name: "去年是否受到处罚", category: 0},
+            {name: "环境行政处罚", category: 0},
+            {name: "行政处罚", category: 0},
+            {name: "亿元保费处罚次数", category: 0},
+            {name: "信访投诉强度", category: 0},
+            {name: "行政处罚次数", category: 0},
+            {name: "强制披露信息政策", category: 0},
+            {name: "银行行政处罚", category: 0},
+            {name: "发布公文", category: 0},
+            {name: "现场审查", category: 0},
+            {name: "违规惩戒", category: 0},
+            {name: "投诉强度", category: 0},
+            {name: "是否开通保险消费者投诉热线", category: 0},
+            {name: "收函", category: 0},
+            {name: "是否颁布《地方金融条例》", category: 0},
+            {name: "是否颁布《地方金融监督管理条例》", category: 0},
+            {name: "退出名单", category: 0},
+            {name: "金融监管处罚", category: 0},
+            {name: "资管新规", category: 0},
+            {name: "企业金融化水平", category: 0},
+            {name: "年份固定效应", category: 1},
+            {name: "双向固定效应", category: 1},
+            {name: "DID", category: 1},
+            {name: "GMM", category: 1},
+            {name: "Staggered DID", category: 1},
+            {name: "伪双向固定效应", category: 1},
+            {name: "财产险", category: 2},
+            {name: "人身险", category: 2},
+            {name: "公众关注", category: 2},
+            {name: "市场竞争", category: 2},
+            {name: "供应链关系", category: 2},
+            {name: "主营业务", category: 2},
+            {name: "中资/外资", category: 2},
+            {name: "处罚类型", category: 2},
+            {name: "地理分区", category: 2},
+            {name: "公司规模", category: 2},
+            {name: "社会信任", category: 2},
+            {name: "地区保费水平", category: 2},
+            {name: "国有", category: 2},
+            {name: "盈利状况", category: 2},
+            {name: "是否上市", category: 2},
+            {name: "地区金融发展水平", category: 2},
+            {name: "法治化", category: 2},
+            {name: "监管类型", category: 2},
+            {name: "消费者成熟度", category: 2},
+            {name: "投诉激烈", category: 2},
+            {name: "地方金融发展水平", category: 2},
+            {name: "法制建设", category: 2},
+            {name: "处罚内容", category: 2},
+            {name: "融资约束较低", category: 2},
+            {name: "税收征管越强", category: 2},
+            {name: "地方监管自主性", category: 2},
+            {name: "监管力度", category: 2},
+            {name: "隐性债务规模", category: 2},
+            {name: "是否需要三方意见", category: 2},
+            {name: "设计具体问题", category: 2},
+            {name: "问题数量越多", category: 2},
+            {name: "产权性质", category: 2},
+            {name: "政治关联", category: 2},
+            {name: "负债率", category: 2},
+            {name: "信用水平", category: 2},
+            {name: "业务类型", category: 2},
+            {name: "被处罚机构层级", category: 2},
+            {name: "行政处罚力度", category: 2},
+            {name: "实体经营风险", category: 2},
+            {name: "收益率差距", category: 2},
+            {name: "高管金融背景", category: 2},
+            {name: "劳动力议价能力", category: 2},
+            {name: "今年被诉讼的数量", category: 3},
+            {name: "新质生产力水平", category: 3},
+            {name: "保费增长率", category: 3},
+            {name: "财务风险", category: 3},
+            {name: "投资风险", category: 3},
+            {name: "流动性风险", category: 3},
+            {name: "行政处罚数量", category: 3},
+            {name: "再保险水平", category: 3},
+            {name: "综合偿付能力充足率", category: 3},
+            {name: "错配额", category: 3},
+            {name: "投融资期限错配", category: 3},
+            {name: "资产收益波动率", category: 3},
+            {name: "Z-score", category: 3},
+            {name: "抵押贷款申请", category: 3},
+            {name: "保险发展水平", category: 3},
+            {name: "实际所得税税率", category: 3},
+            {name: "节税水平", category: 3},
+            {name: "资本收入份额", category: 3},
+            {name: "非标准审计意见", category: 3},
+            {name: "ROA", category: 3},
+            {name: "融资平台债务规模", category: 3},
+            {name: "企业劳动收入份额", category: 3},
+          ],
+          links: [
+            {source: "去年是否受到处罚", target: "年份固定效应", value: 1},
+            {source: "年份固定效应", target: "财产险", value: 1},
+            {source: "年份固定效应", target: "人身险", value: 1},
+            {source: "财产险", target: "今年被诉讼的数量", value: 1},
+            {source: "人身险", target: "今年被诉讼的数量", value: 1},
+            {source: "环境行政处罚", target: "双向固定效应", value: 1},
+            {source: "双向固定效应", target: "公众关注", value: 1},
+            {source: "双向固定效应", target: "市场竞争", value: 1},
+            {source: "双向固定效应", target: "供应链关系", value: 1},
+            {source: "公众关注", target: "新质生产力水平", value: 1},
+            {source: "市场竞争", target: "新质生产力水平", value: 1},
+            {source: "供应链关系", target: "新质生产力水平", value: 1},
+            {source: "行政处罚", target: "双向固定效应", value: 1},
+            {source: "双向固定效应", target: "主营业务", value: 1},
+            {source: "双向固定效应", target: "中资/外资", value: 1},
+            {source: "双向固定效应", target: "处罚类型", value: 1},
+            {source: "双向固定效应", target: "地理分区", value: 1},
+            {source: "主营业务", target: "保费增长率", value: 1},
+            {source: "中资/外资", target: "保费增长率", value: 1},
+            {source: "处罚类型", target: "保费增长率", value: 1},
+            {source: "地理分区", target: "保费增长率", value: 1},
+            {source: "亿元保费处罚次数", target: "双向固定效应", value: 1},
+            {source: "双向固定效应", target: "公司规模", value: 1},
+            {source: "公司规模", target: "财务风险", value: 1},
+            {source: "公司规模", target: "投资风险", value: 1},
+            {source: "公司规模", target: "流动性风险", value: 1},
+            {source: "信访投诉强度", target: "DID", value: 1},
+            {source: "DID", target: "中资/外资", value: 1},
+            {source: "DID", target: "主营业务", value: 1},
+            {source: "DID", target: "社会信任", value: 1},
+            {source: "中资/外资", target: "行政处罚数量", value: 1},
+            {source: "主营业务", target: "行政处罚数量", value: 1},
+            {source: "社会信任", target: "行政处罚数量", value: 1},
+            {source: "行政处罚次数", target: "DID", value: 1},
+            {source: "DID", target: "地区保费水平", value: 1},
+            {source: "中资/外资", target: "再保险水平", value: 1},
+            {source: "地区保费水平", target: "再保险水平", value: 1},
+            {source: "双向固定效应", target: "国有", value: 1},
+            {source: "双向固定效应", target: "盈利状况", value: 1},
+            {source: "主营业务", target: "综合偿付能力充足率", value: 1},
+            {source: "国有", target: "综合偿付能力充足率", value: 1},
+            {source: "盈利状况", target: "综合偿付能力充足率", value: 1},
+            {source: "强制披露信息政策", target: "DID", value: 1},
+            {source: "DID", target: "是否上市", value: 1},
+            {source: "是否上市", target: "错配额", value: 1},
+            {source: "主营业务", target: "错配额", value: 1},
+            {source: "中资/外资", target: "错配额", value: 1},
+            {source: "银行行政处罚", target: "双向固定效应", value: 1},
+            {source: "双向固定效应", target: "地区金融发展水平", value: 1},
+            {source: "双向固定效应", target: "法治化", value: 1},
+            {source: "地区金融发展水平", target: "投融资期限错配", value: 1},
+            {source: "法治化", target: "投融资期限错配", value: 1},
+            {source: "发布公文", target: "GMM", value: 1},
+            {source: "现场审查", target: "GMM", value: 1},
+            {source: "违规惩戒", target: "GMM", value: 1},
+            {source: "GMM", target: "监管类型", value: 1},
+            {source: "GMM", target: "是否上市", value: 1},
+            {source: "监管类型", target: "资产收益波动率", value: 1},
+            {source: "监管类型", target: "Z-score", value: 1},
+            {source: "是否上市", target: "资产收益波动率", value: 1},
+            {source: "是否上市", target: "Z-score", value: 1},
+            {source: "投诉强度", target: "双向固定效应", value: 1},
+            {source: "双向固定效应", target: "消费者成熟度", value: 1},
+            {source: "双向固定效应", target: "投诉激烈", value: 1},
+            {source: "消费者成熟度", target: "抵押贷款申请", value: 1},
+            {source: "市场竞争", target: "抵押贷款申请", value: 1},
+            {source: "投诉激烈", target: "抵押贷款申请", value: 1},
+            {source: "是否开通保险消费者投诉热线", target: "DID", value: 1},
+            {source: "DID", target: "地方金融发展水平", value: 1},
+            {source: "DID", target: "法制建设", value: 1},
+            {source: "地方金融发展水平", target: "保险发展水平", value: 1},
+            {source: "法制建设", target: "保险发展水平", value: 1},
+            {source: "收函", target: "双向固定效应", value: 1},
+            {source: "双向固定效应", target: "处罚内容", value: 1},
+            {source: "双向固定效应", target: "融资约束较低", value: 1},
+            {source: "双向固定效应", target: "税收征管越强", value: 1},
+            {source: "处罚内容", target: "实际所得税税率", value: 1},
+            {source: "处罚内容", target: "节税水平", value: 1},
+            {source: "融资约束较低", target: "实际所得税税率", value: 1},
+            {source: "融资约束较低", target: "节税水平", value: 1},
+            {source: "税收征管越强", target: "实际所得税税率", value: 1},
+            {source: "税收征管越强", target: "节税水平", value: 1},
+            {source: "是否颁布《地方金融条例》", target: "Staggered DID", value: 1},
+            {source: "是否颁布《地方金融监督管理条例》", target: "Staggered DID", value: 1},
+            {source: "Staggered DID", target: "地方监管自主性", value: 1},
+            {source: "Staggered DID", target: "监管力度", value: 1},
+            {source: "Staggered DID", target: "隐性债务规模", value: 1},
+            {source: "地方监管自主性", target: "资本收入份额", value: 1},
+            {source: "监管力度", target: "资本收入份额", value: 1},
+            {source: "隐性债务规模", target: "资本收入份额", value: 1},
+            {source: "收函", target: "伪双向固定效应", value: 1},
+            {source: "伪双向固定效应", target: "是否需要三方意见", value: 1},
+            {source: "伪双向固定效应", target: "设计具体问题", value: 1},
+            {source: "伪双向固定效应", target: "问题数量越多", value: 1},
+            {source: "伪双向固定效应", target: "产权性质", value: 1},
+            {source: "伪双向固定效应", target: "政治关联", value: 1},
+            {source: "是否需要三方意见", target: "非标准审计意见", value: 1},
+            {source: "设计具体问题", target: "非标准审计意见", value: 1},
+            {source: "问题数量越多", target: "非标准审计意见", value: 1},
+            {source: "产权性质", target: "非标准审计意见", value: 1},
+            {source: "政治关联", target: "非标准审计意见", value: 1},
+            {source: "退出名单", target: "Staggered DID", value: 1},
+            {source: "Staggered DID", target: "市场竞争", value: 1},
+            {source: "Staggered DID", target: "负债率", value: 1},
+            {source: "Staggered DID", target: "信用水平", value: 1},
+            {source: "Staggered DID", target: "业务类型", value: 1},
+            {source: "市场竞争", target: "ROA", value: 1},
+            {source: "负债率", target: "ROA", value: 1},
+            {source: "信用水平", target: "ROA", value: 1},
+            {source: "业务类型", target: "ROA", value: 1},
+            {source: "金融监管处罚", target: "Staggered DID", value: 1},
+            {source: "Staggered DID", target: "被处罚机构层级", value: 1},
+            {source: "Staggered DID", target: "行政处罚力度", value: 1},
+            {source: "被处罚机构层级", target: "融资平台债务规模", value: 1},
+            {source: "行政处罚力度", target: "融资平台债务规模", value: 1},
+            {source: "资管新规", target: "DID", value: 1},
+            {source: "企业金融化水平", target: "DID", value: 1},
+            {source: "DID", target: "实体经营风险", value: 1},
+            {source: "DID", target: "收益率差距", value: 1},
+            {source: "DID", target: "高管金融背景", value: 1},
+            {source: "DID", target: "地区金融发展水平", value: 1},
+            {source: "DID", target: "劳动力议价能力", value: 1},
+            {source: "实体经营风险", target: "企业劳动收入份额", value: 1},
+            {source: "收益率差距", target: "企业劳动收入份额", value: 1},
+            {source: "高管金融背景", target: "企业劳动收入份额", value: 1},
+            {source: "地区金融发展水平", target: "企业劳动收入份额", value: 1},
+            {source: "劳动力议价能力", target: "企业劳动收入份额", value: 1},
+          ]
+        };
+
+        // 计算异质性到Y的连接数量
+        function calculateMechanismLinks() {
+            const mechanismLinkCount = {};
+            
+            data.links.forEach(link => {
+                const sourceNode = data.nodes.find(node => node.name === link.source);
+                const targetNode = data.nodes.find(node => node.name === link.target);
+                
+                // 只计算异质性到Y的连接
+                if (sourceNode && targetNode && sourceNode.category === 2 && targetNode.category === 3) {
+                    if (!mechanismLinkCount[link.source]) {
+                        mechanismLinkCount[link.source] = 0;
+                    }
+                    mechanismLinkCount[link.source]++;
+                }
+            });
+            
+            return mechanismLinkCount;
+        }
+
+        // 为异质性分配颜色
+        function assignMechanismColors() {
+            const mechanismLinkCount = calculateMechanismLinks();
+            const mechanismNames = Object.keys(mechanismLinkCount);
+            
+            // 按连接数排序
+            const sortedMechanisms = mechanismNames.sort((a, b) => mechanismLinkCount[b] - mechanismLinkCount[a]);
+            
+            // 定义颜色范围
+            const colorPalette = [
+                '#FFB6C1', '#FFD700', '#98FB98', '#87CEEB', '#DDA0DD', '#F0E68C',
+                '#E6E6FA', '#FFA07A', '#20B2AA', '#DEB887', '#FF69B4', '#00FA9A',
+                '#FFDAB9', '#B0C4DE', '#FF6347', '#7FFFD4', '#FFFACD', '#F5DEB3'
+            ];
+            
+            const mechanismColors = {};
+            const topMechanisms = sortedMechanisms.slice(0, 3);
+            
+            // 为连接数最多的三个机制分配最深的颜色
+            const deepColors = ['#8B0000', '#006400', '#00008B'];
+            
+            sortedMechanisms.forEach((mechanism, index) => {
+                if (index < 3) {
+                    mechanismColors[mechanism] = deepColors[index];
+                } else {
+                    mechanismColors[mechanism] = colorPalette[index % colorPalette.length];
+                }
+            });
+            
+            return {
+                mechanismColors,
+                mechanismLinkCount,
+                topMechanisms
+            };
+        }
+
+        // 应用异质性颜色到链接和节点
+        // 应用异质性颜色到链接和节点
+        function applyMechanismColors() {
+            const { mechanismColors, mechanismLinkCount, topMechanisms } = assignMechanismColors();
+            
+            // 更新链接颜色
+            data.links.forEach(link => {
+                const sourceNode = data.nodes.find(node => node.name === link.source);
+                const targetNode = data.nodes.find(node => node.name === link.target);
+                
+                // 添加防御性检查，确保节点存在且有category属性
+                if (!sourceNode || !targetNode || sourceNode.category === undefined || targetNode.category === undefined) {
+                    console.warn('找不到节点或节点缺少category属性:', link.source, '->', link.target);
+                    link.lineStyle = {
+                        color: 'rgba(180, 180, 180, 0.4)',
+                        curveness: 0.5
+                    };
+                    return; // 跳过这个链接的处理
+                }
+                
+                // 机制到Y的连接使用机制对应的颜色
+                if (sourceNode.category === 2 && targetNode.category === 3) {
+                    link.lineStyle = {
+                        color: mechanismColors[link.source],
+                        opacity: topMechanisms.includes(link.source) ? 0.8 : 0.5,
+                        curveness: 0.5
+                    };
+                } 
+                // 前两个层次的链接颜色较浅
+                else if ((sourceNode.category === 0 && targetNode.category === 1) || 
+                        (sourceNode.category === 1 && targetNode.category === 2)) {
+                    link.lineStyle = {
+                        color: 'rgba(180, 180, 180, 0.3)',
+                        curveness: 0.5
+                    };
+                }
+                // 其他链接使用默认颜色
+                else {
+                    link.lineStyle = {
+                        color: 'rgba(180, 180, 180, 0.4)',
+                        curveness: 0.5
+                    };
+                }
+            });
+            
+            // 更新节点样式 - 为连接数最多的三个机制设置白色字体和更大字号
+            data.nodes.forEach(node => {
+                if (node.category === 2 && topMechanisms.includes(node.name)) {
+                    node.itemStyle = {
+                        color: mechanismColors[node.name],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    };
+                    node.label = {
+                        color: '#ffffff',
+                        fontWeight: 'bold',
+                        fontSize: 13
+                    };
+                }
+            });
+            
+            return { mechanismColors, mechanismLinkCount, topMechanisms };
+        }
+
+        // 创建异质性图例
+        function createMechanismLegend(mechanismColors, mechanismLinkCount, topMechanisms) {
+            const legendContainer = document.getElementById('mechanismLegend');
+            legendContainer.innerHTML = '';
+            
+            const sortedMechanisms = Object.keys(mechanismColors).sort((a, b) => mechanismLinkCount[b] - mechanismLinkCount[a]);
+            
+            sortedMechanisms.forEach(mechanism => {
+                const legendItem = document.createElement('div');
+                legendItem.className = 'legend-item';
+                
+                const isTopMechanism = topMechanisms.includes(mechanism);
+                
+                legendItem.innerHTML = `
+                    <div class="color-box" style="background-color: ${mechanismColors[mechanism]}; ${isTopMechanism ? 'border: 2px solid #000;' : ''}"></div>
+                    <div class="legend-text">
+                        ${mechanism} 
+                        <span style="color: #666; font-size: 0.8rem;">(${mechanismLinkCount[mechanism]}个连接${isTopMechanism ? ' ⭐' : ''})</span>
+                    </div>
+                `;
+                
+                legendContainer.appendChild(legendItem);
+            });
+        }
+
+        // 应用异质性颜色并创建图例
+        const { mechanismColors, mechanismLinkCount, topMechanisms } = applyMechanismColors();
+        createMechanismLegend(mechanismColors, mechanismLinkCount, topMechanisms);
+
+        // 设置选项
+        var option = {
+            title: {
+                text: '金融监管研究桑基图',
+                subtext: 'X → 方法 → 异质性 → Y 的四层结构',
+                left: 'center',
+                textStyle: {
+                    fontSize: 22,
+                    fontWeight: 'bold',
+                    color: '#2c3e50'
+                },
+                subtextStyle: {
+                    fontSize: 14,
+                    color: '#7f8c8d'
+                }
+            },
+            tooltip: {
+                trigger: 'item',
+                triggerOn: 'mousemove',
+                formatter: function(params) {
+                    if (params.dataType === 'node') {
+                        const linkCount = mechanismLinkCount[params.name] || 0;
+                        return `<div style="font-weight:bold;margin-bottom:5px">${params.name}</div>
+                               <div>连接数: ${params.value || linkCount}</div>`;
+                    } else {
+                        return `<div style="font-weight:bold">${params.data.source} → ${params.data.target}</div>`;
+                    }
+                }
+            },
+            series: [{
+                type: 'sankey',
+                layout: 'none',
+                data: data.nodes,
+                links: data.links,
+                emphasis: {
+                    focus: 'adjacency',
+                    lineStyle: {
+                        width: 3
+                    }
+                },
+                levels: [
+                    {
+                        depth: 0,
+                        itemStyle: {
+                            color: '#e74c3c'
+                        },
+                        lineStyle: {
+                            color: 'rgba(180, 180, 180, 0.3)',
+                            opacity: 0.4
+                        }
+                    },
+                    {
+                        depth: 1,
+                        itemStyle: {
+                            color: '#9b59b6'
+                        },
+                        lineStyle: {
+                            color: 'rgba(180, 180, 180, 0.3)',
+                            opacity: 0.4
+                        }
+                    },
+                    {
+                        depth: 2,
+                        itemStyle: {
+                            color: '#3498db'
+                        },
+                        lineStyle: {
+                            color: 'source',
+                            opacity: 0.4
+                        }
+                    },
+                    {
+                        depth: 3,
+                        itemStyle: {
+                            color: '#2ecc71'
+                        },
+                        lineStyle: {
+                            color: 'source',
+                            opacity: 0.3
+                        }
+                    }
+                ],
+                lineStyle: {
+                    curveness: 0.5,
+                    opacity: 0.3
+                },
+                label: {
+                    color: '#2c3e50',
+                    fontSize: 11,
+                    fontWeight: 'normal',
+                    position: 'right',
+                    textAlign: 'center',
+                    verticalAlign: 'middle'
+                },
+                nodeWidth: 15,
+                nodeGap: 2,
+                // nodeAlign: 'center',
+                nodeAlign: 'justify', 
+                layoutIterations: 0,
+                nodeSort: null,
+                nodeSort: 'descending',
+                draggable: true,
+                // nodeGap: [180, 8, 10, 18],  // 分别控制各层之间的间距
+                // layoutIterations: 64, 
+ 
+            }]
+        };
+
+        myChart.setOption(option);
+        
+        // 添加窗口大小变化时的响应
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+        
+        // 添加按钮事件
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            myChart.setOption(option);
+        });
+        
+        document.getElementById('highlightBtn').addEventListener('click', function() {
+            // 高亮显示关键异质性
+            var highlightOption = JSON.parse(JSON.stringify(option));
+            highlightOption.series[0].lineStyle.opacity = 0.1;
+            highlightOption.series[0].emphasis.lineStyle.opacity = 0.8;
+            
+            // 高亮关键异质性节点
+            highlightOption.series[0].data.forEach(function(node, index) {
+                if (topMechanisms.includes(node.name)) {
+                    node.itemStyle = {
+                        color: mechanismColors[node.name],
+                        borderColor: '#ffffff',
+                        borderWidth: 3,
+                        shadowBlur: 10,
+                        shadowColor: 'rgba(241, 196, 15, 0.5)'
+                    };
+                    node.label = {
+                        color: '#ffffff',
+                        fontWeight: 'bold',
+                        fontSize: 14
+                    };
+                } else {
+                    node.itemStyle = {
+                        opacity: 0.3
+                    };
+                }
+            });
+            
+            myChart.setOption(highlightOption);
+        });
+        
+        document.getElementById('exportBtn').addEventListener('click', function() {
+            var imgData = myChart.getDataURL({
+                type: 'png',
+                pixelRatio: 2,
+                backgroundColor: '#fff'
+            });
+            var link = document.createElement('a');
+            link.href = imgData;
+            link.download = '金融监管研究桑基图.png';
+            link.click();
+        });
+    </script>
+</body>
+</html>

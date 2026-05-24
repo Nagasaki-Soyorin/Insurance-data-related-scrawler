@@ -1,0 +1,344 @@
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+	<head>
+
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>国家金融监督管理总局 保险许可证信息</title>
+		<link rel="Shortcut Icon" href="image/favicon.ico"/>
+		<link href="/bx/css/styleDetail.css" rel="stylesheet" type="text/css" />
+		<link rel="stylesheet" type="text/css" href="/bx/ext/resources/css/ext-all.css" />
+		<style type="text/css">
+td {
+	padding-left: 5px;
+	font-size: 17px;
+}
+
+</style>
+		<script type="text/javascript">
+	var px = 'up';
+	function change(){
+		if(px=='up'){
+			document.getElementById("px").src = '/bx/image/down.gif';
+			for(var i=0;i<4;i++){
+				document.getElementById("td"+i).style.display = "none";
+			}
+			px='down';
+		}else{
+			document.getElementById("px").src = '/bx/image/up.gif';
+			for(var i=0;i<4;i++){
+				document.getElementById("td"+i).style.display = "";
+			}
+			px='up';
+		}
+	}
+</script>
+	</head>
+
+	<body class="trw-body">
+		
+
+
+
+<div class="log" style="background: url(/bx/image/logobg.jpg);background-repeat: repeat-x;height:85px;">
+            <div style="position:relative;width:1024px;height:85px;margin:0 auto;background: url(/bx/image/logo-bx-n.png);background-repeat: no-repeat;">
+<!--                 <div style="font-size: 40px;color: #b42d33;font-weight: 900;padding-top: 20px;padding-left: 400px;text-align: left;">保险许可证信息</div> -->
+                
+                 <div class="top_publish" id="top_publish" unselectable="on">
+	                
+	                                更新时间：<br />2026年04月20日
+	                
+                </div>             
+            </div>
+        </div>
+
+		<div style="margin-top: 10px; margin-bottom: 10px;">
+			<table width="1024" border="0" align="center" cellpadding="0"
+				cellspacing="0" class="trw-table-s1">
+				
+				<tr class="a1">
+					<th colspan="2" align="center">
+						<div class="tdpt">
+							<img src="/bx/image/icon.gif"
+								width="24" height="24">
+						</div>
+						<div class="tdtit">
+							<font color="#454BBA"><b>机构详细信息</b> </font>
+						</div>
+					</th>
+				</tr> 
+				
+				<tr class="a0">
+					<td width="25%" align="right" height="25">
+						机构编码：
+					</td>
+					<td>
+						000108520381
+					</td>
+				</tr>
+				<tr class="a0">
+					<td align="right" height="25">
+						机构名称：
+					</td>
+					<td>
+						中国人寿财产保险股份有限公司赤水市支公司
+					</td>
+				</tr>
+				
+				
+				<tr class="a0">
+					<td align="right" height="25">
+						机构住所：
+					</td>
+					<td>
+						贵州省遵义市赤水市红军大道四季城·御园大底盘（裙楼）3幢2-6号
+					</td>
+				</tr>
+				
+				<tr class="a0">
+					<td align="right" height="25">
+						邮政编码：
+					</td>
+					<td>
+						564700
+					</td>
+				</tr>
+				<tr class="a0">
+					<td align="right" height="25">
+						发证日期：
+					</td>
+					<td>
+						2021-09-23
+					</td>
+				</tr>
+				<tr class="a0">
+					<td align="right" height="25">
+						批准日期：
+					</td>
+					<td>
+						2010-03-01
+					</td>
+				</tr>
+				<tr class="a0">
+					<td align="right" height="25">
+						发证机关：
+					</td>
+					<td>
+						遵义分局
+					</td>
+				</tr>
+				<tr class="a0">
+					<td align="right" height="25">
+						流水号：
+					</td>
+					<td>
+						00089552
+					</td>
+				</tr>
+				<tr class="a0">
+					<td align="right" height="25">
+                                                业务范围：
+                    </td>
+                    <td>由上级机构在业务经营范围内授权决定。
+					</td>
+
+				</tr>
+				
+				<tr class="a1">
+					<th colspan="2">
+						<div class="tdpt">
+							<img src="/bx/image/icon.gif"
+								width="24" height="24">
+						</div>
+						<div class="tdtit">
+							<font color="#454BBA"><b>变更前机构信息</b> </font>
+						</div>
+						<div style="float: right; margin-top: 6px; margin-bottom: 6px;"
+							onclick="change()">
+							<img id="px" src="/bx/image/up.gif"
+								align="middle">
+						</div>
+					</th>
+				</tr>
+				<tr class="a0" id="td0">
+					<td align="right" height="25">
+						流水号：
+					</td>
+					<td>
+						0071572
+					</td>
+				</tr>
+				<tr class="a0" id="td1">
+					<td align="right" height="25">
+						机构编码：
+					</td>
+					<td>
+						000108520381
+					</td>
+				</tr>
+				<tr class="a0" id="td2">
+					<td align="right" height="25">
+						机构名称：
+					</td>
+					<td>
+						中国人寿财产保险股份有限公司赤水市支公司
+					</td>
+				</tr>
+				<tr class="a0" id="td3">
+					<td align="right" height="25">
+						机构地址：
+					</td>
+					<td>
+						贵州省遵义市赤水市红军大道四季城·御园大底盘（裙楼）3幢2-6号
+					</td>
+				</tr>
+				
+				<!-- <tr class="a0">
+					<td colspan="2" align="center" height="25">
+						<input type="button" name="close" value="关 闭"
+							onclick="window.close()" class="trw-form-btn1">
+					</td>
+				</tr> -->
+				
+			</table>
+			
+            <div style="margin-top: 25px;margin-bottom: 25px;margin-left: 46%;">
+             <div style="padding: 5px 0px;font-size: 12px;text-align: justify;width: 135px; ">手机扫一扫打开此页<span style="padding-left: 100%;display: inline-block;"></span></div>
+             <img alt="Scan me" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIcAAACHCAYAAAA850oKAAAEEklEQVR42u3dYW6DMAwG0N7/0tsJKjXEn+1uD2l/JtpC8hCxY8Lr9Xr9VP+92z7Z593+6e8/3U6P593+Vcec6McXHHDAAccdjpvtprFuGu6msW72v8F9er6JC+PDY4YDDjjgqMKxoSNv7qmdgBKdtOQigQMOOOD4FhydndEZZifC48ELAA444IBjG47Ok5nKJCZC3CXjKjjggAOOKhyd4VZngyYm5zrHbf8ifQ4HHHD8FRxT90L/3zmWggMOOOB48PcT3jaUxyUyoaf7VP1W5wYHHHDAUYjjpvK76rMb6kI2nNdYeAwHHHDA8eQ2V38fTXReZ8aw6tjSdTDpLDYccMABx4Pfqgo7N1SWd+7TmeUca3M44IADjidt3pdhTNdMJDKh6SUn0uHxZZvAAQcccJzun56USk/OJSqzE+feGcZXTZTCAQcccFzi6PzhqvBs2/IQiYuhs93ggAMOOBpwdNYZpMv4bo556nynxitwwAEHHI+GAX01CtuWLag6ts7Js0T4fTzxBgcccMBxHq2kD3pDNnPqt6aeTz6+yOGAAw447nCkM32doXJnKJ4oc9xQeQ8HHHDA8Sjamnm+dCp07AytExnVznaAAw444GjA0Vl/UNWp3x4GJ7LVZRNvcMABBxx3SbDOLF6iJqNz0m7bBORxX8MBBxxw1OGYqrROZwO3ZYE7n489vnjggAMOODLveKv6/9SEXLpCPf0W6sF33cEBBxxwnJ7Xhnvt1Os5q7KW6dqOdHY4UkMKBxxw/Fcc6ft6OtuYgNhZ7T1Vof7hscEBBxxwnB5bVdjZWQMxtRZqVccnMsKRcBcOOOCAIx+tTE3Ubev49MTYkosWDjjggOMURzorml7EbWqloc56i7ElIeCAAw448gvGTd2P02He5jFWZwb27YAUDjjggOMulJ3KkHZ+Z7oDEmOsdFb6qoYUDjjggONuCYaqk+9cTO1yIqptkbh06F42IIUDDjjgeD+3UtW4ibFLJ8pvmTCLTzTCAQcccGRwVN3/pl752ZlVTHdqZ5U/HHDAAcejPp2vgahqoM7vT4yfqrbCixkOOOCA42bBuG2d2lnPkX7OdtvkZSTPAQcccMDx2bOyncsobJgwuznm9EXSeY5wwAEHHM1rgk01SmfGdtvrP5uzunDAAQcc6VA2HZIlGqKzqjudRW19vx0ccMABx5PP9q3R2bluaXqiLv1Wg3QYDwcccMDRgKOzXmHDxNJUZ2xbluIqzwEHHHDAcV4mmJigSjTo1DvhOt/E0BnewwEHHHAsxLFtbc2pjHBnFrhwYg8OOOCAYzOOqnBrqu5hqsq8M9QfG3PAAQccfx1HOkOaHpcksoobJuSaVxGCAw444LjBMfVcaLqxOn8r8eaGwed14YADDjgOt193lR2NPWgLpwAAAABJRU5ErkJggg==">
+            </div>
+            
+		</div>
+		
+<div class="searchblock" id = "bottom1" style="border-top: 1px;" align="center">
+    <div style="width:1024px;margin:0 auto;" align="left">
+		注：本系统中所称“发证日期”是监管部门对保险类机构颁（换）发许可证的制证日期；“批准成立日期”为监管部门批准该机构设立的日期，保险类机构的业务范围以保险许可证上的业务范围为准。
+		<span id ="bot_lz0" style="display:inline;">另注红色流水号为失控证，正在补办中。</span>
+		<span id ="bot_lz1" style="display:none;">另注此数据为近期一年机构设立情况。</span>
+		<span id ="bot_lz2" style="display:none;">另注此数据为本系统模块上线以来的机构退出列表。</span>
+    </div>
+</div>
+<div class="searchblock" id = "bottom2" style="border-top: 1px;display: none;" align="center">
+    <div style="width:1024px;margin:0 auto;" align="left">
+	   注：与此表流水号相符保险许可证已失控，已被监管部门确定为无效证，特此向社会公告。
+	</div>
+</div>
+
+<style type="text/css">
+.footer-ll{
+    width:1024px;
+    margin:2px auto;
+    font-size: 12px;
+    color: #6f6f6f;
+/*     text-align: center; */
+}
+.footer-ll span{
+    display:inline-block;
+    height: 20px;
+    line-height: 20px;
+    margin: 1px 2px;
+    
+}
+.footer-ll a{
+    text-decoration: none;
+    color: #6f6f6f;
+}
+
+</style>
+
+<div align="center">
+<div align="left" class="footer-ll">
+    <div style="position:relative;width:1024px; margin:0 auto;">
+        <div>
+            <span>
+                            网站标识码：bm55000001 <a href="http://beian.miit.gov.cn/" target="_blank">京ICP备19014889号</a>
+            </span>
+            <span style="background:url(/bx/image/bicon7.png) no-repeat;">
+                <a target="_bank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010202008000" style="padding-left:22px;color:#939393">
+                                京公网安备11010202008000号
+                </a>
+            </span>
+            <span>本网站支持IPv6</span>
+        </div>
+    
+        <div>
+            <span>主办单位：国家金融监督管理总局</span>
+            <span>地址：北京市西城区金融大街甲15号</span>
+            <span>邮政编码：100033</span>
+        </div>
+        <div style="position:absolute; right:0px; top: 0px; ">
+            <div style="position:absolute; right:215px; top: -5px;width: 154px;text-align: center;">
+                <img border="0" src="/bx/image/gwqr.jpg" style="width:80px;height:80px;">
+                <div style="font-size:10px;">国家金融监督管理总局官微</div>
+            </div>
+            <div style="position:absolute; right:140px; top: -5px;">
+<!--             <a href="http://bszs.conac.cn/sitename?method=show&id=97AAC5543B920562E05310291AACE801" target="_blank"> -->
+                <img border="0" src="/bx/image/red.png" style="width:80px;height:80px;">
+<!--             </a> -->
+            </div>
+            <div id="myJiucuo" style="position:absolute; right:10px; top:10px;">
+                <img border="0" src="/bx/image/jiucuo.png" style="width:110px;height:55px;cursor: pointer;" onclick="myLink('bm55000001')" />
+            </div>
+            <div style="position:absolute; right:0px; top:10px;">
+                <script id="_jiucuo_" sitecode="bm55000001" src="https://zfwzgl.www.gov.cn/exposure/jiucuo.js" type="text/javascript"></script>
+            </div> <!-- -->
+            
+            <script type="text/javascript">
+            //点击图标
+            function myLink(site_code) {
+                //获取该站点需要纠错页面的url地址
+                
+                var url = getMyCurrUrl();
+                url = decodeURIComponent(url);
+                url = decodeURIComponent(url);
+                url = decodeURIComponent(url);
+                url = encodeURIComponent(url).replace(/%257B/g, '%7B');
+                url = url.replace(/%257D/g, '%7D');
+                // var arr = url.split('?');
+                // var origin = encodeURIComponent(arr[0] + '?');
+                // url = arr.length > 1 ? origin + arr[1] : origin;
+                //跳转至纠错系统填写页面 
+                window.open("https://zfwzgl.www.gov.cn/exposure/jiucuo.html?site_code=" + site_code + "&url=" + url);
+            }
+            //获取该站点需要纠错页面的url地址
+            function getMyCurrUrl() {
+                var url = "";
+                if (parent !== window) {
+                    try {
+                        url = window.top.location.href;
+                    } catch (e) {
+                        url = window.top.document.referrer;
+                    }
+                }
+                if (url.length == 0)
+                    url = document.location.href;
+
+                return url;
+            }
+            
+            window.onload = function(){
+                var jiucuo = document.getElementById("_span_jiucuo");
+                if(jiucuo){
+                    document.getElementById("myJiucuo").style.display = "none";
+                }
+            }
+        </script>
+        </div>
+    </div>
+</div>
+</div>
+		<script type="text/javascript">
+		
+			for(var i=0;i<3;i++){
+				document.getElementById("bot_lz"+i).style.display = 'none';
+			}
+			document.getElementById("bottom1").style.display = 'block';
+			document.getElementById("bottom2").style.display = 'none';
+		
+		</script>
+	</body>
+</html>
