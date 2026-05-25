@@ -6,8 +6,7 @@ from openai import AsyncOpenAI  # 关键：使用异步客户端
 from load_txt import read_txt_files_to_dict,is_completed,get_done_txtname
 # ===== API配置 =====
 # 注意：实际使用时请将 Key 放入环境变量，不要硬编码在代码中
-API_KEY = "sk-666889e03cfe4f02929a56fb6618df8d"
-BASE_URL = "https://api.deepseek.com"
+
 
 # 初始化异步客户端
 client = AsyncOpenAI(

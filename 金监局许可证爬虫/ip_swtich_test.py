@@ -2,8 +2,7 @@ import requests
 import time
 import random
 
-API_URL = "http://127.0.0.1:17650"
-SECRET = "534b6624-38fd-46bd-a80e-3b8c50283a90"
+
 GROUP_NAME = "GLOBAL"   # 改成你的真实代理组名
 headers = {
     "Authorization": f"Bearer {SECRET}"

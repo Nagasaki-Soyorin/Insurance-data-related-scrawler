@@ -5,7 +5,7 @@ from openai import OpenAI
 
 # ===== API配置 =====
 client = OpenAI(
-    api_key="sk-666889e03cfe4f02929a56fb6618df8d",
+
     base_url="https://api.deepseek.com"
 )
 

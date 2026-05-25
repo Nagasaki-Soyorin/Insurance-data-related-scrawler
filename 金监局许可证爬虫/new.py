@@ -10,8 +10,7 @@ r = requests.get("https://httpbin.org/ip", proxies=proxies, timeout=15)
 
 import requests
 
-API_URL = "http://127.0.0.1:17650"
-SECRET = "534b6624-38fd-46bd-a80e-3b8c50283a90"
+
 
 headers = {
     "Authorization": f"Bearer {SECRET}"
